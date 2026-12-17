@@ -21,32 +21,50 @@ const PILLARS = [
 export default function AboutPillars() {
   const listRef = useRef<HTMLUListElement>(null);
 
-  // Only the first line shows at first. Each text then slides out of its line,
-  // and the next line comes in from the left. Plays once, never rewinds.
+  // Side by side: only the first line shows at first; each text slides out of
+  // its line, then the next line comes in from the left. Stacked (small
+  // screens): each line drops into place, then its text slides out. Plays
+  // once, never rewinds.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const lines = gsap.utils.toArray<HTMLElement>("[data-pillar-line]");
-        const texts = gsap.utils.toArray<HTMLElement>("[data-pillar-text]");
+      mm.add(
+        {
+          stacked: "(max-width: 639px)",
+          motion: "(prefers-reduced-motion: no-preference)",
+        },
+        (context) => {
+          const { stacked, motion } = context.conditions ?? {};
+          if (!motion) return;
+          const lines = gsap.utils.toArray<HTMLElement>("[data-pillar-line]");
+          const texts = gsap.utils.toArray<HTMLElement>("[data-pillar-text]");
 
-        gsap.set(lines.slice(1), { autoAlpha: 0, x: -24 });
-        gsap.set(texts, { xPercent: -105 });
+          if (stacked) gsap.set(lines, { autoAlpha: 0, y: -40 });
+          else gsap.set(lines.slice(1), { autoAlpha: 0, x: -24 });
+          gsap.set(texts, { xPercent: -105 });
 
-        const timeline = gsap.timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: {
-            trigger: listRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        });
-        texts.forEach((text, index) => {
-          if (index > 0)
-            timeline.to(lines[index], { autoAlpha: 1, x: 0, duration: 0.35 });
-          timeline.to(text, { xPercent: 0, duration: 0.5 });
-        });
-      });
+          const timeline = gsap.timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: listRef.current,
+              start: "top 80%",
+              once: true,
+            },
+          });
+          texts.forEach((text, index) => {
+            if (stacked)
+              timeline.to(lines[index], {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.35,
+                ease: "power2.in",
+              });
+            else if (index > 0)
+              timeline.to(lines[index], { autoAlpha: 1, x: 0, duration: 0.35 });
+            timeline.to(text, { xPercent: 0, duration: 0.5 });
+          });
+        },
+      );
     },
     { scope: listRef },
   );
