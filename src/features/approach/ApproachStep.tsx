@@ -77,7 +77,7 @@ export default function ApproachStep({
         <h3 className="text-lg font-semibold">
           {number}. {step.title}
         </h3>
-        <p className="mt-1 text-base text-ink/70">{step.description}</p>
+        <p className="mt-1 text-base text-deep/80">{step.description}</p>
       </div>
     </li>
   );
