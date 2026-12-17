@@ -29,7 +29,7 @@ export default function Header() {
           href="#contact"
           className="rounded-md border border-white/15 bg-navy-700 px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-brand-dark"
         >
-          Contact / Projet
+          Contact
         </a>
       </nav>
     </header>
