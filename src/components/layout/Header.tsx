@@ -1,18 +1,33 @@
-import Logo from "@/components/ui/Logo";
+"use client";
+
 import NavLinks from "@/components/layout/NavLinks";
+import Logo from "@/components/ui/Logo";
+import { useNavTheme, type NavTheme } from "@/hooks/useNavTheme";
+
+const HEADER_HEIGHT = 64;
+
+const THEME_CLASSES: Record<NavTheme, string> = {
+  dark: "bg-navy/50 text-white border-white/10",
+  light: "bg-mist/80 text-ink border-line",
+  brand: "bg-[#1c356b]/90 text-white border-white/10",
+};
 
 export default function Header() {
+  const theme = useNavTheme(HEADER_HEIGHT + 1);
+
   return (
-    <header className="absolute inset-x-0 top-0 z-20 border-b border-white/10 text-white">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${THEME_CLASSES[theme]}`}
+    >
       <nav
         aria-label="Navigation principale"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6"
       >
-        <Logo />
+        <Logo tone={theme === "light" ? "dark" : "light"} />
         <NavLinks className="hidden text-sm md:flex" />
         <a
           href="#contact"
-          className="rounded-md border border-white/15 bg-navy-700 px-4 py-2 text-sm font-semibold transition-colors hover:bg-brand-dark"
+          className="rounded-md border border-white/15 bg-navy-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           Contact / Projet
         </a>

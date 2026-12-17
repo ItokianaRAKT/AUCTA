@@ -1,0 +1,35 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export type NavTheme = "dark" | "light" | "brand";
+
+// Reads the data-nav-theme of the section right under the given line (px from top).
+export function useNavTheme(probeY: number) {
+  const [theme, setTheme] = useState<NavTheme>("dark");
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const section = document
+        .elementFromPoint(window.innerWidth / 2, probeY)
+        ?.closest<HTMLElement>("[data-nav-theme]");
+      setTheme((section?.dataset.navTheme as NavTheme | undefined) ?? "dark");
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [probeY]);
+
+  return theme;
+}
