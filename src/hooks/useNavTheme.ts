@@ -12,9 +12,12 @@ export function useNavTheme(probeY: number) {
     let frame = 0;
     const update = () => {
       frame = 0;
+      // Look through everything under the point: the open mobile menu covers
+      // it and carries no theme of its own.
       const section = document
-        .elementFromPoint(window.innerWidth / 2, probeY)
-        ?.closest<HTMLElement>("[data-nav-theme]");
+        .elementsFromPoint(window.innerWidth / 2, probeY)
+        .map((element) => element.closest<HTMLElement>("[data-nav-theme]"))
+        .find(Boolean);
       setTheme((section?.dataset.navTheme as NavTheme | undefined) ?? "dark");
     };
     const schedule = () => {
