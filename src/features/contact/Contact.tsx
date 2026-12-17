@@ -1,4 +1,5 @@
 import ContactForm from "@/features/contact/ContactForm";
+import TriangleTrail from "@/features/contact/TriangleTrail";
 
 const EMAIL = "contact@aucta.mg";
 
@@ -8,8 +9,9 @@ export default function Contact() {
       id="contact"
       data-nav-theme="brand"
       aria-labelledby="contact-title"
-      className="bg-[#1c356b] py-20 text-white"
+      className="relative isolate overflow-hidden bg-[#1c356b] py-20 text-white"
     >
+      <TriangleTrail />
       <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_1.2fr]">
         <div>
           <h2
