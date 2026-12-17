@@ -1,24 +1,68 @@
 "use client";
 
 import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/animations";
 import HeroSceneLoader from "@/three/components/HeroSceneLoader";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const progressRef = useRef(0);
+
+  // Pin the hero while the camera flies into the white of the "C". Without pin
+  // spacing the next section scrolls up underneath, so when the hero fades out
+  // it is already in place, as if revealed from inside the letter.
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "+=100%",
+              pin: true,
+              pinSpacing: false,
+              scrub: true,
+              onUpdate: ({ progress }) => {
+                progressRef.current = progress;
+                section.dataset.navTheme = progress > 0.86 ? "light" : "dark";
+              },
+            },
+          })
+          .to("[data-hero-copy]", { autoAlpha: 0, y: -24, duration: 0.2 }, 0)
+          .to(section, { autoAlpha: 0, duration: 0.06 }, 0.86)
+          .set({}, {}, 1);
+
+        return () => {
+          progressRef.current = 0;
+          section.dataset.navTheme = "dark";
+        };
+      });
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
       ref={sectionRef}
+      data-nav-theme="dark"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[640px] h-svh flex-col justify-end overflow-hidden bg-navy text-white"
+      className="relative z-10 isolate flex min-h-[640px] h-svh flex-col justify-end overflow-hidden bg-navy text-white"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#1a2b4d_0%,#0d1830_55%,#070d1a_100%)]"
       />
-      <HeroSceneLoader eventSource={sectionRef} />
+      <HeroSceneLoader eventSource={sectionRef} progress={progressRef} />
 
-      <div className="pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between">
+      <div
+        data-hero-copy
+        className="pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between"
+      >
         <div>
           <h1
             id="hero-title"

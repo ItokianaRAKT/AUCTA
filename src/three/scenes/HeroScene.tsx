@@ -3,16 +3,21 @@
 import { Environment, Lightformer } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { Vector3 } from "three";
+import CameraRig from "@/three/components/CameraRig";
 import GlassA from "@/three/components/GlassA";
 import HeroWordmark from "@/three/components/HeroWordmark";
 import OrbitingWords from "@/three/components/OrbitingWords";
 
 type HeroSceneProps = {
   eventSource: RefObject<HTMLElement | null>;
+  // 0 → 1 progress of the scroll transition into the "C".
+  progress: RefObject<number>;
 };
 
-export default function HeroScene({ eventSource }: HeroSceneProps) {
+export default function HeroScene({ eventSource, progress }: HeroSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const focus = useRef(new Vector3(0, 0, -7));
   const [isVisible, setIsVisible] = useState(true);
 
   // Stop rendering while the hero is scrolled out of view.
@@ -31,13 +36,14 @@ export default function HeroScene({ eventSource }: HeroSceneProps) {
       <Canvas
         flat
         dpr={[1, 2]}
-        camera={{ position: [0, 0, 0], fov: 45 }}
+        camera={{ position: [0, 0, 0], fov: 45, near: 0.01 }}
         frameloop={isVisible ? "always" : "never"}
         eventSource={eventSource}
         eventPrefix="client"
       >
+        <CameraRig progress={progress} focus={focus} />
         <OrbitingWords />
-        <HeroWordmark />
+        <HeroWordmark focus={focus} />
         <GlassA />
         {/* Light panels reflected on the glass edges; no HDR file to download. */}
         <Environment resolution={256}>
