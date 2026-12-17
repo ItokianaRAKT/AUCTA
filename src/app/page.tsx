@@ -1,3 +1,4 @@
+import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import About from "@/features/about/About";
 import Approach from "@/features/approach/Approach";
@@ -16,6 +17,7 @@ export default function Home() {
         <About />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }
