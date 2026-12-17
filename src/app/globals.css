@@ -30,3 +30,6 @@ html {
 body {
   @apply bg-mist font-sans text-deep antialiased;
 }
+
+/* Devices with a real pointer, where content may wait for a hover. */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
