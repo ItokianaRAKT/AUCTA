@@ -5,11 +5,11 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type TrailPoint = { x: number; y: number; born: number };
 
-const LIFE_MS = 650;
-const SPACING = 14;
-const JITTER = 14;
+const LIFE_MS = 1200;
+const SPACING = 18;
+const JITTER = 19;
 const FOLLOW = 0.3;
-const MAX_POINTS = 48;
+const MAX_POINTS = 90;
 
 // A short wake of glowing triangles behind the mouse, drawn on a canvas that
 // fills its parent section.
@@ -69,7 +69,7 @@ export default function TriangleTrail() {
 
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.globalCompositeOperation = "lighter";
-      context.lineWidth = 0.75;
+      context.lineWidth = 0.9;
       for (let i = 2; i < points.length; i++) {
         const [a, b, c] = [points[i - 2], points[i - 1], points[i]];
         const fade = 1 - (now - a.born) / LIFE_MS;
@@ -89,7 +89,7 @@ export default function TriangleTrail() {
         const fade = 1 - (now - point.born) / LIFE_MS;
         context.fillStyle = `rgba(191, 219, 254, ${fade * 0.9})`;
         context.beginPath();
-        context.arc(point.x, point.y, 1.8, 0, Math.PI * 2);
+        context.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
         context.fill();
       }
 
