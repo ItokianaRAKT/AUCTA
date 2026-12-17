@@ -1,7 +1,9 @@
 "use client";
 
+import { Environment, Lightformer } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import GlassA from "@/three/components/GlassA";
 import HeroWordmark from "@/three/components/HeroWordmark";
 import OrbitingWords from "@/three/components/OrbitingWords";
 
@@ -36,6 +38,29 @@ export default function HeroScene({ eventSource }: HeroSceneProps) {
       >
         <OrbitingWords />
         <HeroWordmark />
+        <GlassA />
+        {/* Light panels reflected on the glass edges; no HDR file to download. */}
+        <Environment resolution={256}>
+          <Lightformer intensity={4} position={[0, 5, -5]} scale={[10, 2, 1]} />
+          <Lightformer
+            intensity={3}
+            position={[-6, 0, -3]}
+            rotation-y={Math.PI / 2}
+            scale={[8, 3, 1]}
+          />
+          <Lightformer
+            intensity={3}
+            position={[6, 0, -3]}
+            rotation-y={-Math.PI / 2}
+            scale={[8, 3, 1]}
+          />
+          <Lightformer
+            intensity={0.8}
+            color="#4c6fd6"
+            position={[0, -4, -4]}
+            scale={[10, 2, 1]}
+          />
+        </Environment>
       </Canvas>
     </div>
   );
