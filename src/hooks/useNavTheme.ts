@@ -23,10 +23,14 @@ export function useNavTheme(probeY: number) {
 
     update();
     window.addEventListener("scroll", schedule, { passive: true });
+    // Scroll-driven animations may change the sections after the last scroll
+    // event (e.g. the hero fading out), so check again once scrolling stops.
+    window.addEventListener("scrollend", schedule);
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scrollend", schedule);
       window.removeEventListener("resize", schedule);
     };
   }, [probeY]);
