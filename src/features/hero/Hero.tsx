@@ -29,12 +29,12 @@ export default function Hero() {
               scrub: true,
               onUpdate: ({ progress }) => {
                 progressRef.current = progress;
-                section.dataset.navTheme = progress > 0.86 ? "light" : "dark";
+                section.dataset.navTheme = progress > 0.9 ? "light" : "dark";
               },
             },
           })
           .to("[data-hero-copy]", { autoAlpha: 0, y: -24, duration: 0.2 }, 0)
-          .to(section, { autoAlpha: 0, duration: 0.06 }, 0.86)
+          .to(section, { autoAlpha: 0, duration: 0.12 }, 0.88)
           .set({}, {}, 1);
 
         return () => {
