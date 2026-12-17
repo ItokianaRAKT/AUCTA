@@ -10,7 +10,7 @@ import { NAV_HEIGHT } from "@/lib/navigation";
 
 const THEME_CLASSES: Record<NavTheme, string> = {
   dark: "bg-navy/50 text-white border-white/10",
-  light: "bg-mist/80 text-ink border-line",
+  light: "bg-mist/80 text-deep border-line",
   brand: "bg-[#1c356b]/90 text-white border-white/10",
 };
 

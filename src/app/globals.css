@@ -5,6 +5,8 @@
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   --color-ink: #0a1220;
+  /* Dark blue of the logo: titles and text on light sections, never black. */
+  --color-deep: #2a416a;
   --color-navy: #0d1830;
   --color-navy-700: #1c2f57;
   --color-brand: #2d58c8;
@@ -26,5 +28,5 @@ html {
 }
 
 body {
-  @apply bg-mist font-sans text-ink antialiased;
+  @apply bg-mist font-sans text-deep antialiased;
 }
