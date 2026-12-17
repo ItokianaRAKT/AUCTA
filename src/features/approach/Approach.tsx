@@ -75,6 +75,7 @@ export default function Approach() {
     <section
       ref={sectionRef}
       id="approche"
+      data-nav-theme="light"
       aria-labelledby="approach-title"
       className="py-24"
     >
