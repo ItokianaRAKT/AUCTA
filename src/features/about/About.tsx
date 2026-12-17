@@ -17,7 +17,12 @@ const PILLARS = [
 
 export default function About() {
   return (
-    <section id="vision" aria-labelledby="about-title" className="py-24">
+    <section
+      id="vision"
+      data-nav-theme="light"
+      aria-labelledby="about-title"
+      className="py-24"
+    >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-[1.1fr_1fr]">
         <div>
           <SectionLabel>À propos / Vision</SectionLabel>
