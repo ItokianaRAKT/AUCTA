@@ -82,7 +82,9 @@ export default function AboutPillars() {
           <div className="ml-0.5 overflow-hidden">
             <div data-pillar-text className="pl-3.5">
               <h3 className="text-lg font-semibold">{pillar.title}</h3>
-              <p className="mt-2 text-base text-ink/70">{pillar.description}</p>
+              <p className="mt-2 text-base text-deep/80">
+                {pillar.description}
+              </p>
             </div>
           </div>
         </li>
