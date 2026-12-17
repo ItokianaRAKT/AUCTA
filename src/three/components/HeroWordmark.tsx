@@ -3,13 +3,21 @@
 import { Text } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import type { RefObject } from "react";
-import type { Mesh, Vector3 } from "three";
+import { Color, type Mesh, type Vector3 } from "three";
 import { HERO_FONT_URL } from "@/three/constants";
 import { getHeroLayout, WORDMARK_DEPTH } from "@/three/utils/heroLayout";
 
 const C_INDEX = 2;
 // How close the camera stops in front of the letter; must exceed the camera's near plane.
 const STOP_DISTANCE = 0.06;
+
+// Fake extrusion: darker copies stacked behind the face give the word depth,
+// shifted down a touch so it reads as a block lit from above.
+const DEPTH_LAYERS = 14;
+const LAYER_SPACING = 0.025;
+const LAYER_DROP = 0.004;
+const SIDE_FRONT = new Color("#c9d4ea");
+const SIDE_BACK = new Color("#22315a");
 
 type TroikaText = Mesh & {
   textRenderInfo?: { glyphBounds: Float32Array };
@@ -38,18 +46,41 @@ export default function HeroWordmark({ focus }: HeroWordmarkProps) {
     );
   };
 
+  const shared = {
+    font: HERO_FONT_URL,
+    fontSize,
+    letterSpacing: -0.02,
+    anchorX: "center",
+    anchorY: "middle",
+  } as const;
+
   return (
-    <Text
-      onSync={onSync}
-      font={HERO_FONT_URL}
-      fontSize={fontSize}
-      letterSpacing={-0.02}
-      position={[0, y, WORDMARK_DEPTH]}
-      color="#ffffff"
-      anchorX="center"
-      anchorY="middle"
-    >
-      AUCTA
-    </Text>
+    <>
+      <Text
+        {...shared}
+        onSync={onSync}
+        position={[0, y, WORDMARK_DEPTH]}
+        color="#ffffff"
+      >
+        AUCTA
+      </Text>
+      {Array.from({ length: DEPTH_LAYERS }, (_, index) => {
+        const layer = index + 1;
+        return (
+          <Text
+            key={layer}
+            {...shared}
+            position={[
+              0,
+              y - layer * LAYER_DROP,
+              WORDMARK_DEPTH - layer * LAYER_SPACING,
+            ]}
+            color={SIDE_FRONT.clone().lerp(SIDE_BACK, layer / DEPTH_LAYERS)}
+          >
+            AUCTA
+          </Text>
+        );
+      })}
+    </>
   );
 }
