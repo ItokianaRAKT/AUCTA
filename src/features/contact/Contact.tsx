@@ -1,7 +1,7 @@
 import ContactForm from "@/features/contact/ContactForm";
 import TriangleTrail from "@/features/contact/TriangleTrail";
 
-const EMAIL = "contact@aucta.mg";
+const EMAIL = "aucta.contact@gmail.com";
 
 export default function Contact() {
   return (
