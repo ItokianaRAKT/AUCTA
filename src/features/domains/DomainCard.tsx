@@ -3,25 +3,21 @@ import type { Domain } from "@/features/domains/domains";
 type DomainCardProps = {
   domain: Domain;
   index: number;
-  // On md+, cards of the top row open upwards and the others downwards, so an
-  // open card never spills over the other row.
-  opensUp: boolean;
 };
 
-export default function DomainCard({
-  domain,
-  index,
-  opensUp,
-}: DomainCardProps) {
+const OPEN =
+  "group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0";
+
+export default function DomainCard({ domain, index }: DomainCardProps) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    // The cell keeps the closed height; on md+ the open card grows out of it
-    // without moving the other cards.
-    <li className="relative md:h-28">
+    <li>
+      {/* The card already holds the room for its details and only reveals
+          them, so opening one never resizes it or touches its neighbours. */}
       <article
         tabIndex={0}
-        className={`group rounded-xl border border-line bg-white/70 p-6 shadow-sm backdrop-blur transition-colors duration-300 outline-none hover:z-10 hover:border-brand-dark hover:bg-brand-dark hover:text-white focus-visible:z-10 focus-visible:border-brand-dark focus-visible:bg-brand-dark focus-visible:text-white md:absolute md:inset-x-0 md:min-h-28 ${opensUp ? "md:bottom-0" : "md:top-0"}`}
+        className="group flex h-full flex-col justify-between gap-6 rounded-xl border border-line bg-white/70 p-6 shadow-sm backdrop-blur transition-colors duration-300 outline-none hover:border-brand-dark hover:bg-brand-dark hover:text-white focus-visible:border-brand-dark focus-visible:bg-brand-dark focus-visible:text-white"
       >
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-xl font-semibold">
@@ -35,20 +31,23 @@ export default function DomainCard({
           </span>
         </div>
 
-        <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] motion-reduce:transition-none">
-          <div className="min-h-0 overflow-hidden">
-            <p className="pt-3 text-base text-white/85">{domain.description}</p>
-            <ul className="flex flex-wrap gap-2 pt-3">
-              {domain.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-white/30 px-3 py-1 text-sm"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Always shown on touch screens, which have no hover. */}
+        <div
+          className={`transition duration-300 ease-out motion-reduce:transition-none md:translate-y-2 md:opacity-0 ${OPEN}`}
+        >
+          <p className="text-base text-ink/70 transition-colors group-hover:text-white/85 group-focus-visible:text-white/85">
+            {domain.description}
+          </p>
+          <ul className="flex flex-wrap gap-2 pt-3">
+            {domain.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full border border-line px-3 py-1 text-sm transition-colors group-hover:border-white/30 group-focus-visible:border-white/30"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
         </div>
       </article>
     </li>
