@@ -1,5 +1,3 @@
-import SectionLabel from "@/components/ui/SectionLabel";
-
 const PILLARS = [
   {
     title: "Clarté technique",
@@ -25,10 +23,9 @@ export default function About() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-[1.1fr_1fr]">
         <div>
-          <SectionLabel>À propos / Vision</SectionLabel>
           <h2
             id="about-title"
-            className="mt-3 text-3xl leading-tight font-bold tracking-tight md:text-4xl"
+            className="text-3xl leading-tight font-bold tracking-tight md:text-4xl"
           >
             « La technologie n’a de valeur que si elle{" "}
             <span className="text-brand">simplifie le réel</span>. »
