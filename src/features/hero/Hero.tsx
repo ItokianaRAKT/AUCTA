@@ -63,6 +63,8 @@ export default function Hero() {
             },
           })
           .to("[data-hero-copy]", { autoAlpha: 0, y: -24, duration: 0.2 }, 0)
+          // Let the pointer through to the cards as soon as they show through.
+          .set(section, { pointerEvents: "none" }, 0.88)
           .to(section, { autoAlpha: 0, duration: 0.12 }, 0.88)
           .set({}, {}, 1);
 
