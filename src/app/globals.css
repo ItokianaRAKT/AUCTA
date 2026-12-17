@@ -1,1 +1,32 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-ink: #0a1220;
+  /* Dark blue of the logo: titles and text on light sections, never black. */
+  --color-deep: #2a416a;
+  --color-navy: #0d1830;
+  --color-navy-700: #1c2f57;
+  --color-brand: #2d58c8;
+  --color-brand-dark: #1e3f99;
+  --color-mist: #eef1f6;
+  --color-line: #d5dbe6;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keep anchored sections clear of the fixed header. */
+  scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-mist font-sans text-deep antialiased;
+}

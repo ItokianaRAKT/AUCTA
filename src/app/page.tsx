@@ -1,8 +1,10 @@
+import Header from "@/components/layout/Header";
+
 export default function Home() {
   return (
-    <main>
-      <h1>AUCTA</h1>
-      <p>Initialisation du projet terminée.</p>
-    </main>
+    <>
+      <Header />
+      <main id="top"></main>
+    </>
   );
 }
