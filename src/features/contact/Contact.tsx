@@ -7,6 +7,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      data-nav-theme="brand"
       aria-labelledby="contact-title"
       className="bg-[#1c356b] py-20 text-white"
     >
