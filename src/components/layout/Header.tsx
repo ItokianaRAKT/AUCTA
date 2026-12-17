@@ -24,10 +24,10 @@ export default function Header() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6"
       >
         <Logo tone={theme === "light" ? "dark" : "light"} />
-        <NavLinks className="hidden text-sm md:flex" />
+        <NavLinks className="hidden text-base md:flex" />
         <a
           href="#contact"
-          className="rounded-md border border-white/15 bg-navy-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+          className="rounded-md border border-white/15 bg-navy-700 px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-brand-dark"
         >
           Contact / Projet
         </a>
