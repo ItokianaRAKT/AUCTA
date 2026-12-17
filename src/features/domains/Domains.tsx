@@ -1,7 +1,6 @@
+import DomainsBackdrop from "@/features/domains/DomainsBackdrop";
 import DomainCard from "@/features/domains/DomainCard";
 import { DOMAINS } from "@/features/domains/domains";
-
-const OUTLINED = "text-transparent [-webkit-text-stroke:1px_#aeb8cc]";
 
 export default function Domains() {
   return (
@@ -11,17 +10,7 @@ export default function Domains() {
       aria-labelledby="domains-title"
       className="relative isolate overflow-hidden py-24 md:pb-40"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 select-none font-extrabold leading-none"
-      >
-        <span className={`absolute -top-4 left-4 text-[9rem] ${OUTLINED}`}>
-          EXPERTISES
-        </span>
-        <span className={`absolute bottom-0 left-4 text-[12rem] ${OUTLINED}`}>
-          AUCTA
-        </span>
-      </div>
+      <DomainsBackdrop />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_2fr]">
         <div>
