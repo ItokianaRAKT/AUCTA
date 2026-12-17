@@ -3,8 +3,7 @@
 import Image from "next/image";
 import NavLinks from "@/components/layout/NavLinks";
 import { useNavTheme, type NavTheme } from "@/hooks/useNavTheme";
-
-const HEADER_HEIGHT = 64;
+import { NAV_HEIGHT } from "@/lib/navigation";
 
 const THEME_CLASSES: Record<NavTheme, string> = {
   dark: "bg-navy/50 text-white border-white/10",
@@ -13,7 +12,7 @@ const THEME_CLASSES: Record<NavTheme, string> = {
 };
 
 export default function Header() {
-  const theme = useNavTheme(HEADER_HEIGHT + 1);
+  const theme = useNavTheme(NAV_HEIGHT + 1);
 
   return (
     <header
