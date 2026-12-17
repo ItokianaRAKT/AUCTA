@@ -1,3 +1,5 @@
+import SendButton from "@/features/contact/SendButton";
+
 const FIELD =
   "w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-white/50 focus:outline-none";
 
@@ -45,12 +47,7 @@ export default function ContactForm({ email }: ContactFormProps) {
           className={`${FIELD} resize-y`}
         />
       </label>
-      <button
-        type="submit"
-        className="justify-self-start rounded-md bg-white px-5 py-2.5 text-base font-semibold text-navy transition-colors hover:bg-mist"
-      >
-        Envoyer
-      </button>
+      <SendButton />
     </form>
   );
 }
