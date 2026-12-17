@@ -1,7 +1,7 @@
 "use client";
 
 import { Text } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Group } from "three";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -24,6 +24,8 @@ function OrbitRow({
   offset: number;
 }) {
   const rowRef = useRef<Group>(null);
+  // Narrow screens: smaller, fainter words so they don't crowd the copy.
+  const narrow = useThree((state) => state.viewport.aspect < 1);
   const reducedMotion = usePrefersReducedMotion();
 
   useFrame((_, delta) => {
@@ -40,13 +42,13 @@ function OrbitRow({
           <Text
             key={index}
             font={HERO_FONT_URL}
-            fontSize={0.9}
+            fontSize={narrow ? 0.65 : 0.9}
             position={[Math.sin(angle) * RADIUS, 0, -Math.cos(angle) * RADIUS]}
             rotation={[0, -angle, 0]}
             fillOpacity={0}
             strokeWidth="2%"
             strokeColor="#7f93bb"
-            strokeOpacity={0.45}
+            strokeOpacity={narrow ? 0.3 : 0.45}
             anchorX="center"
             anchorY="middle"
           >
