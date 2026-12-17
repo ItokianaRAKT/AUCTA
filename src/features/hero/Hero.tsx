@@ -1,6 +1,14 @@
+"use client";
+
+import { useRef } from "react";
+import HeroSceneLoader from "@/three/components/HeroSceneLoader";
+
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[640px] h-svh flex-col justify-end overflow-hidden bg-navy text-white"
     >
@@ -8,8 +16,9 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#1a2b4d_0%,#0d1830_55%,#070d1a_100%)]"
       />
+      <HeroSceneLoader eventSource={sectionRef} />
 
-      <div className="pointer-events-none mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between">
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between">
         <div>
           <h1
             id="hero-title"
