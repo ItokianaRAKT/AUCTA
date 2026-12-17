@@ -30,9 +30,9 @@ export default function Approach() {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: "[data-steps]",
-            start: "top 75%",
-            end: "bottom 55%",
-            scrub: 0.6,
+            start: "top 90%",
+            end: "bottom 75%",
+            scrub: 0.2,
           },
         });
 
