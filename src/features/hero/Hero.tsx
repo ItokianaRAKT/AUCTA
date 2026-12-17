@@ -92,38 +92,43 @@ export default function Hero() {
           progress={progressRef}
           band={band}
         />
+        {/* Keeps the copy legible over the orbiting words. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-[#070d1a]/90 via-[#070d1a]/50 to-transparent lg:h-1/3"
+        />
 
         <div
           ref={copyRef}
           data-hero-copy
-          className="pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between"
+          className="pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 pb-8 lg:flex-row lg:items-end lg:justify-between lg:pb-10"
         >
           <div>
             <h1
               id="hero-title"
-              className="text-3xl font-bold leading-tight tracking-tight md:text-4xl"
+              className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl"
             >
               <span className="sr-only">AUCTA. </span>
               Imaginer autrement.
               <br />
               Construire concrètement.
             </h1>
-            <p className="mt-4 text-base text-white/70 md:text-lg">
+            <p className="mt-3 text-base text-white/70 lg:mt-4 lg:text-lg">
               Solutions web, outils métier et automatisation numérique à
               Madagascar.
             </p>
           </div>
 
-          <div className="pointer-events-auto flex flex-row items-center gap-6 md:flex-col md:items-end md:gap-4">
+          <div className="pointer-events-auto flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6 lg:flex-col lg:items-end lg:gap-4">
             <a
               href="#contact"
-              className="rounded-md border border-white/15 bg-navy-700 px-5 py-3 text-base font-semibold transition-colors hover:bg-brand-dark"
+              className="rounded-md border border-white/15 bg-navy-700 px-5 py-3 text-center text-base font-semibold whitespace-nowrap transition-colors hover:bg-brand-dark"
             >
               Lancer un projet <span aria-hidden="true">→</span>
             </a>
             <a
               href="#expertises"
-              className="text-sm text-white/60 transition-colors hover:text-white"
+              className="text-center text-sm text-white/60 transition-colors hover:text-white"
             >
               Explorer <span aria-hidden="true">↓</span>
             </a>
