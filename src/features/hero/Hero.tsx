@@ -75,7 +75,7 @@ export default function Hero() {
               <br />
               Construire concrètement.
             </h1>
-            <p className="mt-4 text-sm text-white/70">
+            <p className="mt-4 text-base text-white/70 md:text-lg">
               Solutions web, outils métier et automatisation numérique à
               Madagascar.
             </p>
@@ -84,13 +84,13 @@ export default function Hero() {
           <div className="pointer-events-auto flex flex-row items-center gap-6 md:flex-col md:items-end md:gap-4">
             <a
               href="#contact"
-              className="rounded-md border border-white/15 bg-navy-700 px-5 py-3 text-sm font-semibold transition-colors hover:bg-brand-dark"
+              className="rounded-md border border-white/15 bg-navy-700 px-5 py-3 text-base font-semibold transition-colors hover:bg-brand-dark"
             >
               Lancer un projet <span aria-hidden="true">→</span>
             </a>
             <a
               href="#expertises"
-              className="text-xs text-white/60 transition-colors hover:text-white"
+              className="text-sm text-white/60 transition-colors hover:text-white"
             >
               Explorer <span aria-hidden="true">↓</span>
             </a>
