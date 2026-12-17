@@ -3,6 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import HeroWordmark from "@/three/components/HeroWordmark";
+import OrbitingWords from "@/three/components/OrbitingWords";
 
 type HeroSceneProps = {
   eventSource: RefObject<HTMLElement | null>;
@@ -33,6 +34,7 @@ export default function HeroScene({ eventSource }: HeroSceneProps) {
         eventSource={eventSource}
         eventPrefix="client"
       >
+        <OrbitingWords />
         <HeroWordmark />
       </Canvas>
     </div>
