@@ -29,7 +29,12 @@ export default function Domains() {
 
         <ul className="grid gap-4 md:grid-cols-2 md:gap-x-6 md:gap-y-16">
           {DOMAINS.map((domain, index) => (
-            <DomainCard key={domain.title} domain={domain} index={index} />
+            <DomainCard
+              key={domain.title}
+              domain={domain}
+              index={index}
+              opensUp={index < 2}
+            />
           ))}
         </ul>
       </div>

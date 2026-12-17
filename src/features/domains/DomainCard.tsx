@@ -3,18 +3,25 @@ import type { Domain } from "@/features/domains/domains";
 type DomainCardProps = {
   domain: Domain;
   index: number;
+  // On md+, cards of the top row open upwards and the others downwards, so an
+  // open card never spills over the other row.
+  opensUp: boolean;
 };
 
-export default function DomainCard({ domain, index }: DomainCardProps) {
+export default function DomainCard({
+  domain,
+  index,
+  opensUp,
+}: DomainCardProps) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    // The cell keeps the closed height; on md+ the open card grows into the
-    // row gap, so the row below never moves.
+    // The cell keeps the closed height; on md+ the open card grows out of it
+    // without moving the other cards.
     <li className="relative md:h-28">
       <article
         tabIndex={0}
-        className="group rounded-xl border border-line bg-white/70 p-6 shadow-sm backdrop-blur transition-colors duration-300 outline-none hover:z-10 hover:border-brand-dark hover:bg-brand-dark hover:text-white focus-visible:z-10 focus-visible:border-brand-dark focus-visible:bg-brand-dark focus-visible:text-white md:absolute md:inset-x-0 md:top-0 md:min-h-28"
+        className={`group rounded-xl border border-line bg-white/70 p-6 shadow-sm backdrop-blur transition-colors duration-300 outline-none hover:z-10 hover:border-brand-dark hover:bg-brand-dark hover:text-white focus-visible:z-10 focus-visible:border-brand-dark focus-visible:bg-brand-dark focus-visible:text-white md:absolute md:inset-x-0 md:min-h-28 ${opensUp ? "md:bottom-0" : "md:top-0"}`}
       >
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-xl font-semibold">
