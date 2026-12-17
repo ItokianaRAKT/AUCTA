@@ -29,7 +29,9 @@ export default function GlassA() {
 
   const viewport = useThree((state) => state.viewport);
   const camera = useThree((state) => state.camera);
-  const { width } = viewport.getCurrentViewport(camera, [0, 0, DEPTH]);
+  const { width, height } = viewport.getCurrentViewport(camera, [0, 0, DEPTH]);
+  // Portrait screens: lift the letter above the stacked hero copy.
+  const offsetY = viewport.aspect < 1 ? height * 0.12 : 0;
   const scale = Math.min(1, (width * 0.6) / 1.9);
 
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -106,7 +108,7 @@ export default function GlassA() {
   });
 
   return (
-    <group ref={groupRef} position={[0, 0, DEPTH]} scale={scale}>
+    <group ref={groupRef} position={[0, offsetY, DEPTH]} scale={scale}>
       <mesh
         geometry={geometry}
         onPointerDown={onPointerDown}
