@@ -81,7 +81,7 @@ export default function Hero() {
             </p>
           </div>
 
-          <div className="pointer-events-auto flex flex-col items-start gap-4 md:items-end">
+          <div className="pointer-events-auto flex flex-row items-center gap-6 md:flex-col md:items-end md:gap-4">
             <a
               href="#contact"
               className="rounded-md border border-white/15 bg-navy-700 px-5 py-3 text-sm font-semibold transition-colors hover:bg-brand-dark"
