@@ -12,7 +12,7 @@ export default function Domains() {
     >
       <DomainsBackdrop />
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_2fr]">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_2fr]">
         <div>
           <h2
             id="domains-title"

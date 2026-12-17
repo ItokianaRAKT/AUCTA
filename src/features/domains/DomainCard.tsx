@@ -31,9 +31,9 @@ export default function DomainCard({ domain, index }: DomainCardProps) {
           </span>
         </div>
 
-        {/* Always shown on touch screens, which have no hover. */}
+        {/* Hidden until hover only where hovering is possible; touch screens always show it. */}
         <div
-          className={`transition duration-300 ease-out motion-reduce:transition-none md:translate-y-2 md:opacity-0 ${OPEN}`}
+          className={`transition duration-300 ease-out motion-reduce:transition-none can-hover:translate-y-2 can-hover:opacity-0 ${OPEN}`}
         >
           <p className="text-base text-ink/70 transition-colors group-hover:text-white/85 group-focus-visible:text-white/85">
             {domain.description}
