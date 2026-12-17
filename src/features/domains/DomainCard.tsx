@@ -35,7 +35,7 @@ export default function DomainCard({ domain, index }: DomainCardProps) {
         <div
           className={`transition duration-300 ease-out motion-reduce:transition-none can-hover:translate-y-2 can-hover:opacity-0 ${OPEN}`}
         >
-          <p className="text-base text-ink/70 transition-colors group-hover:text-white/85 group-focus-visible:text-white/85">
+          <p className="text-base text-deep/80 transition-colors group-hover:text-white/85 group-focus-visible:text-white/85">
             {domain.description}
           </p>
           <ul className="flex flex-wrap gap-2 pt-3">
