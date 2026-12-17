@@ -8,10 +8,16 @@ function OutlinedWords({ stroke }: { stroke: string }) {
   const style = { WebkitTextStroke: `1px ${stroke}` };
   return (
     <div className="text-transparent">
-      <span style={style} className="absolute top-14 left-4 text-[9rem]">
+      <span
+        style={style}
+        className="absolute top-24 left-4 text-[clamp(3rem,12vw,9rem)]"
+      >
         EXPERTISES
       </span>
-      <span style={style} className="absolute bottom-0 left-4 text-[12rem]">
+      <span
+        style={style}
+        className="absolute bottom-0 left-4 text-[clamp(4rem,22vw,12rem)]"
+      >
         AUCTA
       </span>
     </div>
