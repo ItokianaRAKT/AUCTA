@@ -9,8 +9,8 @@ export default function DomainCard({ domain, index }: DomainCardProps) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    // The cell keeps the closed height; on md+ the open card overlays the row gap,
-    // so the row below never moves.
+    // The cell keeps the closed height; on md+ the open card grows into the
+    // row gap, so the row below never moves.
     <li className="relative md:h-28">
       <article
         tabIndex={0}

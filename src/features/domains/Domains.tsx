@@ -8,7 +8,7 @@ export default function Domains() {
       id="expertises"
       data-nav-theme="light"
       aria-labelledby="domains-title"
-      className="relative isolate overflow-hidden py-24 md:pb-40"
+      className="relative isolate overflow-hidden py-24"
     >
       <DomainsBackdrop />
 
@@ -27,7 +27,7 @@ export default function Domains() {
           </p>
         </div>
 
-        <ul className="grid gap-4 md:grid-cols-2 md:gap-x-6 md:gap-y-28">
+        <ul className="grid gap-4 md:grid-cols-2 md:gap-x-6 md:gap-y-16">
           {DOMAINS.map((domain, index) => (
             <DomainCard key={domain.title} domain={domain} index={index} />
           ))}
