@@ -8,7 +8,7 @@ export default function Domains() {
       id="expertises"
       data-nav-theme="light"
       aria-labelledby="domains-title"
-      className="relative isolate overflow-hidden py-24"
+      className="relative isolate flex min-h-svh scroll-mt-0 flex-col justify-center overflow-hidden pt-24 pb-8"
     >
       <DomainsBackdrop />
 
