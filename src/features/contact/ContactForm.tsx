@@ -1,5 +1,5 @@
 const FIELD =
-  "w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-white/50 focus:outline-none";
+  "w-full rounded-md border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-white/50 focus:outline-none";
 
 type ContactFormProps = {
   email: string;
@@ -47,7 +47,7 @@ export default function ContactForm({ email }: ContactFormProps) {
       </label>
       <button
         type="submit"
-        className="justify-self-start rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-mist"
+        className="justify-self-start rounded-md bg-white px-5 py-2.5 text-base font-semibold text-navy transition-colors hover:bg-mist"
       >
         Envoyer
       </button>

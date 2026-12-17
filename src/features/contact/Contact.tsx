@@ -22,7 +22,7 @@ export default function Contact() {
             <br />
             Parlons concret.
           </h2>
-          <address className="mt-6 space-y-2 text-sm text-white/75 not-italic">
+          <address className="mt-6 space-y-2 text-base text-white/75 not-italic">
             <a href={`mailto:${EMAIL}`} className="block hover:text-white">
               {EMAIL}
             </a>
