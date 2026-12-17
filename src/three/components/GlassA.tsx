@@ -39,9 +39,8 @@ export default function GlassA({ gate }: GlassAProps) {
   const background = useMemo(() => new Color(HERO_BACKGROUND), []);
   const reducedMotion = usePrefersReducedMotion();
 
-  const viewport = useThree((state) => state.viewport);
-  const camera = useThree((state) => state.camera);
-  const { aScale: scale, wordY } = getHeroLayout(viewport, camera);
+  const aspect = useThree((state) => state.viewport.aspect);
+  const { aScale: scale, wordY } = getHeroLayout(aspect);
   // Same screen height as the wordmark behind it.
   const y = (wordY * GLASS_A_DEPTH) / WORDMARK_DEPTH;
 

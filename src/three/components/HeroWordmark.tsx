@@ -21,9 +21,8 @@ type HeroWordmarkProps = {
 };
 
 export default function HeroWordmark({ focus }: HeroWordmarkProps) {
-  const viewport = useThree((state) => state.viewport);
-  const camera = useThree((state) => state.camera);
-  const { fontSize, wordY: y } = getHeroLayout(viewport, camera);
+  const aspect = useThree((state) => state.viewport.aspect);
+  const { fontSize, wordY: y } = getHeroLayout(aspect);
 
   const onSync = (text: TroikaText) => {
     const bounds = text.textRenderInfo?.glyphBounds;

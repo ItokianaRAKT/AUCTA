@@ -8,6 +8,7 @@ import CameraRig from "@/three/components/CameraRig";
 import GlassA from "@/three/components/GlassA";
 import HeroWordmark from "@/three/components/HeroWordmark";
 import OrbitingWords from "@/three/components/OrbitingWords";
+import { HERO_FOV } from "@/three/utils/heroLayout";
 
 type HeroSceneProps = {
   eventSource: RefObject<HTMLElement | null>;
@@ -37,7 +38,7 @@ export default function HeroScene({ eventSource, progress }: HeroSceneProps) {
       <Canvas
         flat
         dpr={[1, 2]}
-        camera={{ position: [0, 0, 0], fov: 45, near: 0.01 }}
+        camera={{ position: [0, 0, 0], fov: HERO_FOV, near: 0.01 }}
         frameloop={isVisible ? "always" : "never"}
         eventSource={eventSource}
         eventPrefix="client"
