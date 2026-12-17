@@ -1,11 +1,16 @@
 export const HERO_FOV = 45;
 export const WORDMARK_DEPTH = -7;
 export const GLASS_A_DEPTH = -5;
-// "AUCTA" in Geist 800 is about 3.3 em wide.
+// "AUCTA" in Geist 800 is about 3.3 em wide; its capitals are 0.72 em tall.
 const WORD_WIDTH_EM = 3.3;
+const CAP_HEIGHT_EM = 0.72;
 // The A is 1.9 units wide and 2 tall at scale 1.
 const A_WIDTH = 1.9;
-const A_MAX_SCALE = 1.1;
+const A_HEIGHT = 2;
+
+// Free vertical band for the letters, as fractions of the hero height from
+// the top: below the navbar, above the copy.
+export type HeroBand = { top: number; bottom: number };
 
 // Visible area at a depth, seen from the camera's resting place (the origin).
 // Never from its live position: it moves during the scroll flight, and sizes
@@ -15,22 +20,29 @@ function visibleAt(depth: number, aspect: number) {
   return { width: height * aspect, height };
 }
 
-// Sizes and positions shared by the hero letters.
-export function getHeroLayout(aspect: number) {
+// The A and the wordmark form one lockup with fixed proportions, sized and
+// centred to fit the free band, so they never run under the navbar or the copy.
+export function getHeroLayout(aspect: number, band: HeroBand) {
   const word = visibleAt(WORDMARK_DEPTH, aspect);
   const glass = visibleAt(GLASS_A_DEPTH, aspect);
-  const portrait = aspect < 1;
+  // How many times taller the A is than the capitals; narrow screens give the
+  // A more room since the word is held back by the width.
+  const ratio = aspect < 1 ? 3 : 2;
 
+  // Everything below is in fractions of the screen height.
+  const capByWidth =
+    ((word.width * 0.86) / WORD_WIDTH_EM) * (CAP_HEIGHT_EM / word.height);
+  const capByBand = ((band.bottom - band.top) * 0.9) / ratio;
+  let cap = Math.min(capByWidth, capByBand, 0.3);
+  // The A must also fit the width.
+  const aByWidth = ((glass.width * 0.8) / A_WIDTH) * (A_HEIGHT / glass.height);
+  cap = Math.min(cap, aByWidth / ratio);
+
+  const centre = 0.5 - (band.top + band.bottom) / 2;
   return {
-    fontSize: Math.min((word.width * 0.82) / WORD_WIDTH_EM, word.height * 0.42),
-    // Portrait screens lift the letters into the free band above the stacked
-    // hero copy; wide ones nudge them up a little to clear the copy.
-    wordY: word.height * (portrait ? 0.16 : 0.025),
-    aScale: Math.min(
-      A_MAX_SCALE,
-      (glass.width * 0.75) / A_WIDTH,
-      // The A is 2 units tall: keep it within ~42% (portrait) or 60% of the height.
-      glass.height * (portrait ? 0.21 : 0.3),
-    ),
+    fontSize: (cap * word.height) / CAP_HEIGHT_EM,
+    wordY: centre * word.height,
+    aScale: (cap * ratio * glass.height) / A_HEIGHT,
+    aY: centre * glass.height,
   };
 }

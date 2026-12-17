@@ -10,7 +10,7 @@ import { createAGeometry } from "@/three/utils/createAGeometry";
 import {
   getHeroLayout,
   GLASS_A_DEPTH,
-  WORDMARK_DEPTH,
+  type HeroBand,
 } from "@/three/utils/heroLayout";
 
 // Centre of the A's triangle in the letter's own units (it spans -0.45 to
@@ -25,11 +25,12 @@ const DRAG_SENSITIVITY = 0.006;
 const DRAG_DAMPING = 12;
 
 type GlassAProps = {
+  band: HeroBand;
   // Receives the world position of the centre of the A's triangle.
   gate: RefObject<Vector3>;
 };
 
-export default function GlassA({ gate }: GlassAProps) {
+export default function GlassA({ band, gate }: GlassAProps) {
   const groupRef = useRef<Group>(null);
   const isDragging = useRef(false);
   const dragRotation = useRef({ x: 0, y: 0 });
@@ -40,9 +41,7 @@ export default function GlassA({ gate }: GlassAProps) {
   const reducedMotion = usePrefersReducedMotion();
 
   const aspect = useThree((state) => state.viewport.aspect);
-  const { aScale: scale, wordY } = getHeroLayout(aspect);
-  // Same screen height as the wordmark behind it.
-  const y = (wordY * GLASS_A_DEPTH) / WORDMARK_DEPTH;
+  const { aScale: scale, aY: y } = getHeroLayout(aspect, band);
 
   useEffect(() => {
     gate.current.set(0, y + HOLE_CENTER_Y * scale, GLASS_A_DEPTH);

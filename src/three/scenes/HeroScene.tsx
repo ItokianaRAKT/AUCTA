@@ -8,15 +8,21 @@ import CameraRig from "@/three/components/CameraRig";
 import GlassA from "@/three/components/GlassA";
 import HeroWordmark from "@/three/components/HeroWordmark";
 import OrbitingWords from "@/three/components/OrbitingWords";
-import { HERO_FOV } from "@/three/utils/heroLayout";
+import { HERO_FOV, type HeroBand } from "@/three/utils/heroLayout";
 
 type HeroSceneProps = {
   eventSource: RefObject<HTMLElement | null>;
   // 0 → 1 progress of the scroll transition into the "C".
   progress: RefObject<number>;
+  // Free space for the letters between the navbar and the copy.
+  band: HeroBand;
 };
 
-export default function HeroScene({ eventSource, progress }: HeroSceneProps) {
+export default function HeroScene({
+  eventSource,
+  progress,
+  band,
+}: HeroSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const focus = useRef(new Vector3(0, 0, -7));
   const gate = useRef(new Vector3(0, 0, -5));
@@ -45,8 +51,8 @@ export default function HeroScene({ eventSource, progress }: HeroSceneProps) {
       >
         <CameraRig progress={progress} gate={gate} focus={focus} />
         <OrbitingWords />
-        <HeroWordmark focus={focus} />
-        <GlassA gate={gate} />
+        <HeroWordmark band={band} focus={focus} />
+        <GlassA band={band} gate={gate} />
         {/* Light panels reflected on the glass edges; no HDR file to download. */}
         <Environment resolution={256}>
           <Lightformer intensity={4} position={[0, 5, -5]} scale={[10, 2, 1]} />

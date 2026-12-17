@@ -1,12 +1,40 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations";
+import { NAV_HEIGHT } from "@/lib/navigation";
 import HeroSceneLoader from "@/three/components/HeroSceneLoader";
+import type { HeroBand } from "@/three/utils/heroLayout";
+
+// Breathing room kept between the letters and the navbar or the copy, in px.
+const BAND_GAP = 16;
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
+  const [band, setBand] = useState<HeroBand>({ top: 0.1, bottom: 0.75 });
+
+  // Measure the free band between the navbar and the copy, so the 3D letters
+  // fit there on any screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const copy = copyRef.current;
+    if (!section || !copy) return;
+    const measure = () => {
+      const height = section.clientHeight;
+      setBand({
+        top: (NAV_HEIGHT + BAND_GAP) / height,
+        // offsetTop ignores the copy's scroll fade transform.
+        bottom: (copy.offsetTop - BAND_GAP) / height,
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(section);
+    observer.observe(copy);
+    return () => observer.disconnect();
+  }, []);
 
   // Pin the hero for two screens of scroll while the camera flies into the
   // white of the "C". Without pin spacing the spacer, then the next section,
@@ -59,9 +87,14 @@ export default function Hero() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,#1a2b4d_0%,#0d1830_55%,#070d1a_100%)]"
         />
-        <HeroSceneLoader eventSource={sectionRef} progress={progressRef} />
+        <HeroSceneLoader
+          eventSource={sectionRef}
+          progress={progressRef}
+          band={band}
+        />
 
         <div
+          ref={copyRef}
           data-hero-copy
           className="pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-10 md:flex-row md:items-end md:justify-between"
         >

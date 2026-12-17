@@ -5,7 +5,11 @@ import { useThree } from "@react-three/fiber";
 import type { RefObject } from "react";
 import { Color, type Mesh, type Vector3 } from "three";
 import { HERO_FONT_URL } from "@/three/constants";
-import { getHeroLayout, WORDMARK_DEPTH } from "@/three/utils/heroLayout";
+import {
+  getHeroLayout,
+  WORDMARK_DEPTH,
+  type HeroBand,
+} from "@/three/utils/heroLayout";
 
 const C_INDEX = 2;
 // How close the camera stops in front of the letter; must exceed the camera's near plane.
@@ -24,13 +28,14 @@ type TroikaText = Mesh & {
 };
 
 type HeroWordmarkProps = {
+  band: HeroBand;
   // Receives a point inside the white bottom stroke of the "C".
   focus: RefObject<Vector3>;
 };
 
-export default function HeroWordmark({ focus }: HeroWordmarkProps) {
+export default function HeroWordmark({ band, focus }: HeroWordmarkProps) {
   const aspect = useThree((state) => state.viewport.aspect);
-  const { fontSize, wordY: y } = getHeroLayout(aspect);
+  const { fontSize, wordY: y } = getHeroLayout(aspect, band);
 
   const onSync = (text: TroikaText) => {
     const bounds = text.textRenderInfo?.glyphBounds;
