@@ -5,10 +5,8 @@ import { useThree } from "@react-three/fiber";
 import type { RefObject } from "react";
 import type { Mesh, Vector3 } from "three";
 import { HERO_FONT_URL } from "@/three/constants";
+import { getHeroLayout, WORDMARK_DEPTH } from "@/three/utils/heroLayout";
 
-const DEPTH = -7;
-// "AUCTA" in Geist 800 is about 3.3 em wide.
-const WORD_WIDTH_EM = 3.3;
 const C_INDEX = 2;
 // How close the camera stops in front of the letter; must exceed the camera's near plane.
 const STOP_DISTANCE = 0.06;
@@ -25,12 +23,7 @@ type HeroWordmarkProps = {
 export default function HeroWordmark({ focus }: HeroWordmarkProps) {
   const viewport = useThree((state) => state.viewport);
   const camera = useThree((state) => state.camera);
-  const { width, height } = viewport.getCurrentViewport(camera, [0, 0, DEPTH]);
-  // Portrait screens: lift the word above the stacked hero copy.
-  const offsetY = viewport.aspect < 1 ? height * 0.12 : 0;
-  const fontSize = Math.min((width * 0.8) / WORD_WIDTH_EM, 3);
-
-  const y = 0.25 + offsetY;
+  const { fontSize, wordY: y } = getHeroLayout(viewport, camera);
 
   const onSync = (text: TroikaText) => {
     const bounds = text.textRenderInfo?.glyphBounds;
@@ -42,7 +35,7 @@ export default function HeroWordmark({ focus }: HeroWordmarkProps) {
     focus.current.set(
       (x0 + x1) / 2,
       y + y0 + margin + strokeHalf,
-      DEPTH + STOP_DISTANCE,
+      WORDMARK_DEPTH + STOP_DISTANCE,
     );
   };
 
@@ -52,7 +45,7 @@ export default function HeroWordmark({ focus }: HeroWordmarkProps) {
       font={HERO_FONT_URL}
       fontSize={fontSize}
       letterSpacing={-0.02}
-      position={[0, y, DEPTH]}
+      position={[0, y, WORDMARK_DEPTH]}
       color="#ffffff"
       anchorX="center"
       anchorY="middle"

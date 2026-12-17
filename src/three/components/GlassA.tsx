@@ -2,13 +2,20 @@
 
 import { MeshTransmissionMaterial } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
-import { Color, MathUtils, type Group } from "three";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { Color, MathUtils, type Group, type Vector3 } from "three";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { HERO_BACKGROUND } from "@/three/constants";
 import { createAGeometry } from "@/three/utils/createAGeometry";
+import {
+  getHeroLayout,
+  GLASS_A_DEPTH,
+  WORDMARK_DEPTH,
+} from "@/three/utils/heroLayout";
 
-const DEPTH = -5;
+// Centre of the A's triangle in the letter's own units (it spans -0.45 to
+// 0.55); the camera flies through there.
+const HOLE_CENTER_Y = -0.12;
 // Hover: a light, laggy lean towards the cursor, like a gust of wind.
 const HOVER_TILT = { x: 0.12, y: 0.2 };
 const HOVER_DAMPING = 2.5;
@@ -17,7 +24,12 @@ const DRAG_LIMIT = { x: 0.45, y: 0.9 };
 const DRAG_SENSITIVITY = 0.006;
 const DRAG_DAMPING = 12;
 
-export default function GlassA() {
+type GlassAProps = {
+  // Receives the world position of the centre of the A's triangle.
+  gate: RefObject<Vector3>;
+};
+
+export default function GlassA({ gate }: GlassAProps) {
   const groupRef = useRef<Group>(null);
   const isDragging = useRef(false);
   const dragRotation = useRef({ x: 0, y: 0 });
@@ -29,10 +41,13 @@ export default function GlassA() {
 
   const viewport = useThree((state) => state.viewport);
   const camera = useThree((state) => state.camera);
-  const { width, height } = viewport.getCurrentViewport(camera, [0, 0, DEPTH]);
-  // Portrait screens: lift the letter above the stacked hero copy.
-  const offsetY = viewport.aspect < 1 ? height * 0.12 : 0;
-  const scale = Math.min(1, (width * 0.6) / 1.9);
+  const { aScale: scale, wordY } = getHeroLayout(viewport, camera);
+  // Same screen height as the wordmark behind it.
+  const y = (wordY * GLASS_A_DEPTH) / WORDMARK_DEPTH;
+
+  useEffect(() => {
+    gate.current.set(0, y + HOLE_CENTER_Y * scale, GLASS_A_DEPTH);
+  }, [gate, y, scale]);
 
   useEffect(() => () => geometry.dispose(), [geometry]);
 
@@ -108,7 +123,7 @@ export default function GlassA() {
   });
 
   return (
-    <group ref={groupRef} position={[0, offsetY, DEPTH]} scale={scale}>
+    <group ref={groupRef} position={[0, y, GLASS_A_DEPTH]} scale={scale}>
       <mesh
         geometry={geometry}
         onPointerDown={onPointerDown}

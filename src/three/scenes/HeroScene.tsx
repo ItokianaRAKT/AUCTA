@@ -18,6 +18,7 @@ type HeroSceneProps = {
 export default function HeroScene({ eventSource, progress }: HeroSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const focus = useRef(new Vector3(0, 0, -7));
+  const gate = useRef(new Vector3(0, 0, -5));
   const [isVisible, setIsVisible] = useState(true);
 
   // Stop rendering while the hero is scrolled out of view.
@@ -41,10 +42,10 @@ export default function HeroScene({ eventSource, progress }: HeroSceneProps) {
         eventSource={eventSource}
         eventPrefix="client"
       >
-        <CameraRig progress={progress} focus={focus} />
+        <CameraRig progress={progress} gate={gate} focus={focus} />
         <OrbitingWords />
         <HeroWordmark focus={focus} />
-        <GlassA />
+        <GlassA gate={gate} />
         {/* Light panels reflected on the glass edges; no HDR file to download. */}
         <Environment resolution={256}>
           <Lightformer intensity={4} position={[0, 5, -5]} scale={[10, 2, 1]} />
