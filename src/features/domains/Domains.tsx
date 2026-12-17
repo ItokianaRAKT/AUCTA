@@ -7,6 +7,7 @@ export default function Domains() {
   return (
     <section
       id="expertises"
+      data-nav-theme="light"
       aria-labelledby="domains-title"
       className="relative isolate overflow-hidden py-24 md:pb-40"
     >
