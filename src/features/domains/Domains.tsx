@@ -1,7 +1,7 @@
 import DomainCard from "@/features/domains/DomainCard";
 import { DOMAINS } from "@/features/domains/domains";
 
-const OUTLINED = "text-transparent [-webkit-text-stroke:1px_var(--color-line)]";
+const OUTLINED = "text-transparent [-webkit-text-stroke:1px_#aeb8cc]";
 
 export default function Domains() {
   return (
