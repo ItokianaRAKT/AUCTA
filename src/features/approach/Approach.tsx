@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import SectionLabel from "@/components/ui/SectionLabel";
 import ApproachStep from "@/features/approach/ApproachStep";
 import { STEPS } from "@/features/approach/steps";
 import { gsap, useGSAP } from "@/lib/animations";
@@ -81,10 +80,9 @@ export default function Approach() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <SectionLabel>02 / Approche</SectionLabel>
           <h2
             id="approach-title"
-            className="mt-3 text-4xl leading-tight font-bold tracking-tight"
+            className="text-4xl leading-tight font-bold tracking-tight"
           >
             Une méthode claire,
             <br />
