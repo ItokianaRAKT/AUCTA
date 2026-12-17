@@ -63,8 +63,8 @@ export default function AboutPillars() {
           {/* The clip makes the text appear to come out of the line. */}
           <div className="ml-0.5 overflow-hidden">
             <div data-pillar-text className="pl-3.5">
-              <h3 className="text-sm font-semibold">{pillar.title}</h3>
-              <p className="mt-2 text-xs text-ink/70">{pillar.description}</p>
+              <h3 className="text-base font-semibold">{pillar.title}</h3>
+              <p className="mt-2 text-sm text-ink/70">{pillar.description}</p>
             </div>
           </div>
         </li>

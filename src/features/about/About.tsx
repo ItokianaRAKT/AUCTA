@@ -17,7 +17,7 @@ export default function About() {
             « La technologie n’a de valeur que si elle{" "}
             <span className="text-brand">simplifie le réel</span>. »
           </h2>
-          <p className="mt-6 max-w-lg text-sm text-ink/70">
+          <p className="mt-6 max-w-lg text-base text-ink/70">
             AUCTA est un studio d’ingénierie numérique basé à Madagascar. Nous
             concevons des solutions sur mesure qui répondent à des besoins
             concrets et accompagnent la croissance de nos clients.
