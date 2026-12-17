@@ -7,14 +7,14 @@ type Phase = "idle" | "sending" | "done";
 // When the "done" label rises: after the fill (0.5s delay + 1.3s).
 const DONE_AT_MS = 1650;
 // How long "Envoyé" stays before the button returns to its first look.
-const RESET_AFTER_MS = 5000;
+const RESET_AFTER_MS = 3000;
 const SQUASH = "ease-[cubic-bezier(.35,-0.77,.67,1.88)]";
 const FLY = "ease-[cubic-bezier(.34,-0.61,1,.64)]";
 // Soft overshoot for the label dropping back in.
 const SETTLE = "ease-[cubic-bezier(.34,1.56,.64,1)]";
 
 // Pill submit button: on submit its label flies off, it squashes, fills with
-// white from the left, then "Envoyé" rises and it springs back. Five seconds
+// white from the left, then "Envoyé" rises and it springs back. Three seconds
 // later the fill sweeps out to the right and the label drops back in.
 export default function SendButton() {
   const ref = useRef<HTMLButtonElement>(null);
