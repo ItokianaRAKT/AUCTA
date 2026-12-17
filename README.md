@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AUCTA
 
-## Getting Started
+One-page website for AUCTA — web solutions, business tools and digital
+automation in Madagascar.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) with React 19 and TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com) for styling
+- [GSAP](https://gsap.com) with ScrollTrigger for scroll and entrance animations
+- [React Three Fiber](https://r3f.docs.pmnd.rs) and drei for the 3D hero
+
+## Sections
+
+| Section  | What it does                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| Header   | Fixed navbar that takes the colour of the section below; menu panel on small screens.              |
+| Hero     | 3D glass "A" over the AUCTA wordmark, tilt on hover, drag to rotate; scrolling dives into the "C". |
+| Domains  | Four expertise cards that reveal their details in place; outlined backdrop lit around the cursor.  |
+| Approach | Four-step path that lights up from top to bottom as you scroll.                                    |
+| About    | Vision quote and three pillars that slide in one after another.                                    |
+| Contact  | Contact form with an animated send button and a glowing triangle trail behind the cursor.          |
+| Footer   | Logo, links and copyright.                                                                         |
+
+All animations respect `prefers-reduced-motion`.
+
+## Getting started
+
+Requires Node.js 20 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command                | Description                      |
+| ---------------------- | -------------------------------- |
+| `npm run dev`          | Start the development server     |
+| `npm run build`        | Build for production             |
+| `npm run start`        | Serve the production build       |
+| `npm run lint`         | Lint with ESLint                 |
+| `npm run typecheck`    | Type-check with TypeScript       |
+| `npm run format`       | Format with Prettier             |
+| `npm run format:check` | Check formatting without writing |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/          # Layout, page, global styles and icons
+├── components/   # Shared UI and layout (header, footer, logo)
+├── features/     # One folder per page section
+├── hooks/        # Reusable React hooks
+├── lib/          # GSAP setup and navigation data
+└── three/        # 3D scene, components and layout maths
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3D scene code lives in `src/three` and stays separate from the UI components.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contact
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form currently opens the visitor's mail client and sends to
+aucta.contact@gmail.com; there is no backend yet.
