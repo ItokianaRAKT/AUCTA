@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import NavLinks from "@/components/layout/NavLinks";
-import Logo from "@/components/ui/Logo";
 import { useNavTheme, type NavTheme } from "@/hooks/useNavTheme";
 
 const HEADER_HEIGHT = 64;
@@ -23,7 +23,21 @@ export default function Header() {
         aria-label="Navigation principale"
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6"
       >
-        <Logo tone={theme === "light" ? "dark" : "light"} />
+        {/* Square brand picture on its own light tile, legible on every theme. */}
+        <a
+          href="#top"
+          aria-label="AUCTA, retour en haut de page"
+          className="shrink-0 overflow-hidden rounded-lg ring-1 ring-black/5"
+        >
+          <Image
+            src="/logo-aucta-icon.png"
+            alt=""
+            width={160}
+            height={160}
+            priority
+            className="size-11"
+          />
+        </a>
         <NavLinks className="hidden text-base md:flex" />
         <a
           href="#contact"
