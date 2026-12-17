@@ -1,4 +1,3 @@
-import SectionLabel from "@/components/ui/SectionLabel";
 import ContactForm from "@/features/contact/ContactForm";
 
 const EMAIL = "contact@aucta.mg";
@@ -13,10 +12,9 @@ export default function Contact() {
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-[1fr_1.2fr]">
         <div>
-          <SectionLabel>Contact</SectionLabel>
           <h2
             id="contact-title"
-            className="mt-3 text-3xl leading-tight font-bold tracking-tight"
+            className="text-3xl leading-tight font-bold tracking-tight"
           >
             Un projet en tête ?
             <br />
