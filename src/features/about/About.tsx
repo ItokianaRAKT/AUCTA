@@ -1,17 +1,4 @@
-const PILLARS = [
-  {
-    title: "Clarté technique",
-    description: "Architecture lisible et choix expliqués.",
-  },
-  {
-    title: "Ancrage à Madagascar",
-    description: "Expertise locale, standards internationaux.",
-  },
-  {
-    title: "Construction durable",
-    description: "Code propre, pensé pour évoluer.",
-  },
-];
+import AboutPillars from "@/features/about/AboutPillars";
 
 export default function About() {
   return (
@@ -37,14 +24,7 @@ export default function About() {
           </p>
         </div>
 
-        <ul className="grid gap-6 sm:grid-cols-3">
-          {PILLARS.map((pillar) => (
-            <li key={pillar.title} className="border-l-2 border-brand pl-4">
-              <h3 className="text-sm font-semibold">{pillar.title}</h3>
-              <p className="mt-2 text-xs text-ink/70">{pillar.description}</p>
-            </li>
-          ))}
-        </ul>
+        <AboutPillars />
       </div>
     </section>
   );
