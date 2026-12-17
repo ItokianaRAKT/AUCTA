@@ -22,7 +22,7 @@ export default function Domains() {
             <br />
             d’activité
           </h2>
-          <p className="mt-6 max-w-xs border-l-2 border-ink pl-4 text-sm text-ink/70">
+          <p className="mt-6 max-w-sm border-l-2 border-ink pl-4 text-lg text-ink/70">
             Quatre pôles d’intervention pour concrétiser vos projets.
           </p>
         </div>
