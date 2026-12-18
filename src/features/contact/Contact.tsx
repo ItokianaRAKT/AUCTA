@@ -4,28 +4,35 @@ import TriangleTrail from "@/features/contact/TriangleTrail";
 
 const EMAIL = "aucta.contact@gmail.com";
 
-// Papicons has no brand logos: "user" and "camera" stand in for Facebook and Instagram.
+// Papicons has no brand logos: "user" and "camera" stand in for Facebook and
+// Instagram, so their visible text names the network.
 const CHANNELS = [
-  { icon: "mail", label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  {
+    icon: "mail",
+    label: "Email",
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
+    wide: true,
+  },
   {
     icon: "phone",
-    label: "Téléphone · WhatsApp",
+    label: "Téléphone et WhatsApp",
     value: "+261 38 61 792 74",
     href: "https://wa.me/261386179274",
   },
+  { icon: "map-pin", label: "Adresse", value: "Antananarivo, Madagascar" },
   {
     icon: "user",
     label: "Facebook",
-    value: "aucta",
+    value: "facebook/aucta",
     href: "https://www.facebook.com/aucta",
   },
   {
     icon: "camera",
     label: "Instagram",
-    value: "aucta.mg",
+    value: "@aucta.mg",
     href: "https://www.instagram.com/aucta.mg",
   },
-  { icon: "map-pin", label: "Adresse", value: "Antananarivo, Madagascar" },
 ];
 
 export default function Contact() {
@@ -39,7 +46,7 @@ export default function Contact() {
       <TriangleTrail />
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 md:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="text-sm font-semibold tracking-[0.2em] text-sky-300 uppercase">
+          <p className="text-sm font-semibold tracking-[0.2em] text-white/60 uppercase">
             Contact
           </p>
           <h2
@@ -48,38 +55,34 @@ export default function Contact() {
           >
             Un projet en tête ?
             <br />
-            <span className="text-sky-300">Parlons concret.</span>
+            Parlons concret.
           </h2>
-          <address className="mt-10 space-y-5 not-italic">
-            {CHANNELS.map(({ icon, label, value, href }) => {
+          <address className="mt-8 grid gap-x-6 gap-y-3 text-base text-white/80 not-italic sm:grid-cols-2">
+            {CHANNELS.map(({ icon, label, value, href, wide }) => {
+              const className = `group flex items-center gap-3 ${wide ? "sm:col-span-2" : ""}`;
               const content = (
                 <>
-                  <span className="grid size-11 place-items-center rounded-xl bg-white/10 text-sky-200 ring-1 ring-white/15 transition-colors group-hover:bg-white/20 group-hover:text-white">
-                    <PapIcon name={icon} />
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-white/15 transition-colors group-hover:bg-white/20">
+                    <PapIcon name={icon} className="size-[18px]" />
                   </span>
-                  <span>
-                    <span className="block text-xs tracking-wide text-white/55 uppercase">
-                      {label}
-                    </span>
-                    <span className="block text-base text-white/90 group-hover:text-white">
-                      {value}
-                    </span>
-                  </span>
+                  <span className="group-hover:text-white">{value}</span>
                 </>
               );
               return href ? (
                 <a
                   key={label}
                   href={href}
+                  title={label}
+                  aria-label={`${label} : ${value}`}
                   {...(href.startsWith("http")
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
-                  className="group flex items-center gap-4"
+                  className={className}
                 >
                   {content}
                 </a>
               ) : (
-                <p key={label} className="group flex items-center gap-4">
+                <p key={label} title={label} className={className}>
                   {content}
                 </p>
               );
