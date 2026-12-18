@@ -44,7 +44,7 @@ export default function SendButton() {
       ref={ref}
       type="submit"
       disabled={phase !== "idle"}
-      className={`relative justify-self-start overflow-hidden rounded-full border-2 border-white px-20 text-base font-bold text-white transition-[padding,background-color] duration-400 motion-reduce:transition-none ${SQUASH} ${phase === "sending" ? "py-0" : "py-3.5"} ${phase === "idle" ? "hover:bg-white/10" : ""}`}
+      className={`relative justify-self-start overflow-hidden rounded-full border-2 border-white px-12 text-sm font-bold text-white transition-[padding,background-color] duration-400 motion-reduce:transition-none ${SQUASH} ${phase === "sending" ? "py-0" : "py-2.5"} ${phase === "idle" ? "hover:bg-white/10" : ""}`}
     >
       <span
         aria-hidden="true"
